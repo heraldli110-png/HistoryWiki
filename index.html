@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HistoryWiki — Encyclopedia of History</title>
+
+  <!-- Google Fonts: Inter (body) & Merriweather (classic Wikipedia-style serif headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind for class-based Dark Mode and custom typography
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'Times New Roman', 'serif'],
+          },
+          colors: {
+            wiki: {
+              bg: '#ffffff',
+              subtle: '#f8f9fa',
+              border: '#eaecf0',
+              borderStrong: '#a2a9b1',
+              ink: '#202122',
+              muted: '#54595d',
+              link: '#3366cc',
+              linkHover: '#2a4b8d',
+              darkBg: '#101418',
+              darkSurface: '#181e25',
+              darkBorder: '#2d3642',
+              darkInk: '#e6edf3',
+              darkMuted: '#9aa4b2',
+              darkLink: '#6cb6ff',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal custom rules for Wikipedia article typography injected from the API -->
+  <style>
+    /* Ensure sticky header offset when clicking Table of Contents anchor links */
+    .article-body h2,
+    .article-body h3,
+    #key-timeline-section,
+    #article-top {
+      scroll-margin-top: 6.5rem;
+    }
+
+    /* Classic Wikipedia article typography for dynamically rendered HTML */
+    .article-body p {
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+    .article-body h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #eaecf0;
+    }
+    .dark .article-body h2 {
+      border-bottom-color: #2d3642;
+    }
+    .article-body h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .article-body h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .article-body ul,
+    .article-body ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .article-body ul {
+      list-style-type: disc;
+    }
+    .article-body ol {
+      list-style-type: decimal;
+    }
+    .article-body li {
+      margin-bottom: 0.35rem;
+    }
+    .article-body blockquote {
+      border-left: 3px solid #a2a9b1;
+      padding-left: 1rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #54595d;
+    }
+    .dark .article-body blockquote {
+      border-left-color: #4b5563;
+      color: #9aa4b2;
+    }
+  </style>
+</head>
+
+<body class="bg-wiki-bg text-wiki-ink dark:bg-wiki-darkBg dark:text-wiki-darkInk font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION HEADER (Brand + Search + 4 Dropdowns + Theme)   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-wiki-bg/95 dark:bg-wiki-darkBg/95 backdrop-blur border-b border-wiki-border dark:border-wiki-darkBorder shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Row 1: Brand + Header Search Bar (Desktop) + Theme Toggle -->
+        <div class="flex items-center justify-between gap-3">
+          <button
+            id="brand-home-btn"
+            type="button"
+            class="flex items-center gap-2.5 text-left group focus:outline-none rounded-lg p-1 -ml-1 shrink-0"
+            aria-label="Return to HistoryWiki Home"
+          >
+            <!-- Simple Inline SVG Globe/Book Emblem -->
+            <span class="w-9 h-9 rounded-lg bg-wiki-subtle dark:bg-wiki-darkSurface border border-wiki-borderStrong/40 dark:border-wiki-darkBorder flex items-center justify-center text-wiki-ink dark:text-wiki-darkInk group-hover:border-wiki-link dark:group-hover:border-wiki-darkLink transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </span>
+            <div>
+              <div class="font-serif text-lg sm:text-xl font-bold tracking-tight leading-none text-wiki-ink dark:text-wiki-darkInk group-hover:text-wiki-link dark:group-hover:text-wiki-darkLink transition-colors">
+                HistoryWiki
+              </div>
+              <div class="text-[11px] text-wiki-muted dark:text-wiki-darkMuted mt-0.5">
+                History Search Engine
+              </div>
+            </div>
+          </button>
+
+          <!-- Persistent Header Search Bar (Shown on Results & Article Views, or Desktop) -->
+          <div id="header-search-wrapper" class="hidden flex-1 max-w-xl relative">
+            <form id="header-search-form" class="relative flex items-center" autocomplete="off">
+              <span class="absolute left-3.5 text-wiki-muted dark:text-wiki-darkMuted pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+              </span>
+              <input
+                id="header-search-input"
+                type="search"
+                placeholder="Search any country, sport, celebrity, or technology..."
+                aria-label="Search HistoryWiki"
+                class="w-full pl-10 pr-20 py-2 text-sm rounded-full border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk placeholder:text-wiki-muted dark:placeholder:text-wiki-darkMuted focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink transition-shadow"
+              />
+              <button
+                type="submit"
+                class="absolute right-1.5 px-3.5 py-1 text-xs font-semibold rounded-full bg-wiki-link hover:bg-wiki-linkHover dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition-colors"
+              >
+                Search
+              </button>
+            </form>
+            <!-- Header Autocomplete Dropdown -->
+            <div
+              id="header-suggestions"
+              class="hidden absolute left-0 right-0 mt-1.5 rounded-xl border border-wiki-borderStrong/50 dark:border-wiki-darkBorder bg-wiki-bg dark:bg-wiki-darkSurface shadow-lg overflow-hidden z-50"
+            ></div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="p-2.5 rounded-lg border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface hover:border-wiki-borderStrong dark:hover:border-gray-500 text-wiki-ink dark:text-wiki-darkInk transition-colors shrink-0"
+            aria-label="Toggle Dark Mode"
+            title="Toggle Dark / Light Mode"
+          >
+            <span class="theme-icon-sun hidden">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+            </span>
+            <span class="theme-icon-moon">
+              <svg class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Row 2: 4 Native Category Dropdowns (2x2 Grid on Mobile, Single Row on Desktop) -->
+        <nav aria-label="History Categories" class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
+          <!-- 1. Countries Dropdown -->
+          <select
+            id="select-countries"
+            data-category="countries"
+            aria-label="Select a Country History"
+            class="category-select w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink cursor-pointer transition-colors"
+          >
+            <option value="">🌍 Countries ▾</option>
+          </select>
+
+          <!-- 2. Sports Dropdown -->
+          <select
+            id="select-sports"
+            data-category="sports"
+            aria-label="Select a Sport History"
+            class="category-select w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink cursor-pointer transition-colors"
+          >
+            <option value="">🏅 Sports ▾</option>
+          </select>
+
+          <!-- 3. Celebrities Dropdown -->
+          <select
+            id="select-celebrities"
+            data-category="celebrities"
+            aria-label="Select a Celebrity History"
+            class="category-select w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink cursor-pointer transition-colors"
+          >
+            <option value="">⭐ Celebrities ▾</option>
+          </select>
+
+          <!-- 4. Technology Dropdown -->
+          <select
+            id="select-technology"
+            data-category="technology"
+            aria-label="Select a Technology History"
+            class="category-select w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink cursor-pointer transition-colors"
+          >
+            <option value="">💡 Technology ▾</option>
+          </select>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: SEARCH ENGINE HOMEPAGE (Loads by default)                   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="welcome-view" class="max-w-5xl mx-auto">
+      <!-- Centered Search Engine Hero -->
+      <div class="pt-4 sm:pt-10 pb-8 sm:pb-12 text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-wiki-subtle dark:bg-wiki-darkSurface border border-wiki-borderStrong/50 dark:border-wiki-darkBorder text-wiki-link dark:text-wiki-darkLink mb-4 shadow-sm">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-wiki-ink dark:text-wiki-darkInk mb-2.5">
+          HistoryWiki
+        </h1>
+        <p class="text-sm sm:text-base text-wiki-muted dark:text-wiki-darkMuted mb-7">
+          Search the history of any nation, sport, legendary figure, or invention.
+        </p>
+
+        <!-- Main Pill Search Box -->
+        <div class="relative text-left">
+          <form id="hero-search-form" class="relative flex items-center" autocomplete="off">
+            <span class="absolute left-4 sm:left-5 text-wiki-muted dark:text-wiki-darkMuted pointer-events-none">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </span>
+            <input
+              id="hero-search-input"
+              type="search"
+              placeholder="Search history... (e.g., Ancient Rome, Badminton, Bruce Lee, Internet)"
+              aria-label="Search all history topics"
+              class="w-full pl-12 sm:pl-14 pr-28 py-3.5 sm:py-4 text-sm sm:text-base rounded-full border border-wiki-borderStrong/70 dark:border-wiki-darkBorder bg-wiki-bg dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk placeholder:text-wiki-muted dark:placeholder:text-wiki-darkMuted shadow-md hover:shadow-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-wiki-link dark:focus:ring-wiki-darkLink transition-all"
+            />
+            <button
+              type="submit"
+              class="absolute right-2 px-5 py-2 sm:py-2.5 text-sm font-semibold rounded-full bg-wiki-link hover:bg-wiki-linkHover dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-sm transition-colors"
+            >
+              Search
+            </button>
+          </form>
+
+          <!-- Live Autocomplete Dropdown -->
+          <div
+            id="hero-suggestions"
+            class="hidden absolute left-0 right-0 mt-2 rounded-2xl border border-wiki-borderStrong/50 dark:border-wiki-darkBorder bg-wiki-bg dark:bg-wiki-darkSurface shadow-xl overflow-hidden z-30"
+          ></div>
+        </div>
+
+        <!-- Category Scope Pills -->
+        <div id="hero-scope-pills" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+          <button type="button" data-scope="all" class="scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border transition-colors bg-wiki-link text-white border-wiki-link dark:bg-blue-600 dark:border-blue-600">
+            All History
+          </button>
+          <button type="button" data-scope="countries" class="scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors">
+            🌍 Countries
+          </button>
+          <button type="button" data-scope="sports" class="scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors">
+            🏅 Sports
+          </button>
+          <button type="button" data-scope="celebrities" class="scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors">
+            ⭐ Celebrities
+          </button>
+          <button type="button" data-scope="technology" class="scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors">
+            💡 Technology
+          </button>
+        </div>
+      </div>
+
+      <!-- Browse by Category Cards -->
+      <div class="border-t border-wiki-border dark:border-wiki-darkBorder pt-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-wiki-muted dark:text-wiki-darkMuted">
+            Or Browse Featured Categories
+          </h2>
+        </div>
+        <div id="dashboard-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically from the catalog -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: SEARCH ENGINE RESULTS PAGE (SERP)                           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="search-results-view" class="hidden max-w-4xl mx-auto">
+      <!-- Results Header & Filter Tabs -->
+      <div class="border-b border-wiki-border dark:border-wiki-darkBorder pb-4 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="text-sm text-wiki-muted dark:text-wiki-darkMuted">
+            <span id="search-status-text">Searching...</span>
+          </div>
+          <button
+            id="results-home-btn"
+            type="button"
+            class="text-xs sm:text-sm text-wiki-link dark:text-wiki-darkLink hover:underline font-medium"
+          >
+            ← Back to Home
+          </button>
+        </div>
+
+        <!-- Results Filter Tabs -->
+        <div id="results-scope-tabs" class="flex flex-wrap gap-2">
+          <button type="button" data-scope="all" class="result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors">
+            All Results
+          </button>
+          <button type="button" data-scope="countries" class="result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors">
+            🌍 Countries
+          </button>
+          <button type="button" data-scope="sports" class="result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors">
+            🏅 Sports
+          </button>
+          <button type="button" data-scope="celebrities" class="result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors">
+            ⭐ Celebrities
+          </button>
+          <button type="button" data-scope="technology" class="result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors">
+            💡 Technology
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Results Loading Skeleton -->
+      <div id="search-loader" class="hidden space-y-5 animate-pulse">
+        <div class="p-4 rounded-xl border border-wiki-border dark:border-wiki-darkBorder space-y-2.5">
+          <div class="h-5 bg-gray-200 dark:bg-gray-800 rounded w-1/3"></div>
+          <div class="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-5/6"></div>
+          <div class="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-2/3"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-wiki-border dark:border-wiki-darkBorder space-y-2.5">
+          <div class="h-5 bg-gray-200 dark:bg-gray-800 rounded w-2/5"></div>
+          <div class="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-full"></div>
+          <div class="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-3/4"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-wiki-border dark:border-wiki-darkBorder space-y-2.5">
+          <div class="h-5 bg-gray-200 dark:bg-gray-800 rounded w-1/4"></div>
+          <div class="h-3.5 bg-gray-200 dark:bg-gray-800 rounded w-11/12"></div>
+        </div>
+      </div>
+
+      <!-- Search Error / Empty State -->
+      <div id="search-empty" class="hidden rounded-xl border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface p-8 text-center">
+        <p id="search-empty-msg" class="text-sm sm:text-base text-wiki-muted dark:text-wiki-darkMuted">
+          No history articles found. Try a different keyword.
+        </p>
+      </div>
+
+      <!-- Search Result Cards List -->
+      <div id="search-results-list" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: 2-COLUMN WIKIPEDIA ARTICLE VIEW                             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="article-view" class="hidden">
+      <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+
+        <!-- LEFT COLUMN (Desktop ~230px Sticky Table of Contents) -->
+        <aside class="hidden lg:block w-60 shrink-0 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-3 border-r border-wiki-border dark:border-wiki-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-wider text-wiki-muted dark:text-wiki-darkMuted mb-3">
+            Contents
+          </div>
+          <nav id="desktop-toc-list" aria-label="Table of Contents" class="space-y-1 text-sm">
+            <!-- Auto-generated TOC links -->
+          </nav>
+        </aside>
+
+        <!-- RIGHT/MAIN ARTICLE COLUMN -->
+        <article id="article-top" class="flex-1 min-w-0 max-w-4xl">
+
+          <!-- Breadcrumb Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-wiki-muted dark:text-wiki-darkMuted mb-3">
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="breadcrumb-home" class="text-wiki-link dark:text-wiki-darkLink hover:underline font-medium">
+                Home
+              </button>
+              <span aria-hidden="true">›</span>
+              <span id="breadcrumb-category" class="font-medium">Category</span>
+              <span aria-hidden="true">›</span>
+              <span id="breadcrumb-topic" class="text-wiki-ink dark:text-wiki-darkInk font-medium truncate max-w-[180px] sm:max-w-xs">Topic</span>
+            </div>
+            <a
+              id="header-wiki-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs text-wiki-link dark:text-wiki-darkLink hover:underline inline-flex items-center gap-1"
+            >
+              Read on Wikipedia
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Mobile Collapsible Table of Contents Button (Hidden on Desktop) -->
+          <div id="mobile-toc-wrapper" class="lg:hidden mb-5">
+            <button
+              id="mobile-toc-toggle"
+              type="button"
+              aria-expanded="false"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-lg border border-wiki-borderStrong/60 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-sm font-semibold text-wiki-ink dark:text-wiki-darkInk"
+            >
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+                </svg>
+                Table of Contents
+              </span>
+              <svg id="mobile-toc-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            <nav id="mobile-toc-list" class="hidden mt-2 p-3 rounded-lg border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface space-y-1 text-sm max-h-72 overflow-y-auto">
+              <!-- Auto-generated mobile TOC links -->
+            </nav>
+          </div>
+
+          <!-- Loading Skeleton State -->
+          <div id="article-loader" class="hidden space-y-4 py-4 animate-pulse">
+            <div class="h-9 bg-gray-200 dark:bg-gray-800 rounded-lg w-2/3"></div>
+            <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/3"></div>
+            <div class="h-px bg-wiki-border dark:bg-wiki-darkBorder my-4"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="md:col-span-2 space-y-3">
+                <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-full"></div>
+                <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-11/12"></div>
+                <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-5/6"></div>
+                <div class="h-28 bg-gray-200 dark:bg-gray-800 rounded-xl w-full mt-4"></div>
+              </div>
+              <div class="h-64 bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
+            </div>
+          </div>
+
+          <!-- Error Message Box (Replaces any browser alert) -->
+          <div id="article-error" class="hidden rounded-xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 p-5 my-4">
+            <h2 class="font-semibold text-red-800 dark:text-red-300 text-base mb-1">Unable to load article</h2>
+            <p id="article-error-msg" class="text-sm text-red-700 dark:text-red-200 mb-4">
+              Could not reach Wikipedia right now. Please check your internet connection and try again.
+            </p>
+            <button
+              id="article-retry-btn"
+              type="button"
+              class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 hover:bg-red-700 text-white transition-colors"
+            >
+              Try Again
+            </button>
+          </div>
+
+          <!-- Actual Rendered Article Container -->
+          <div id="article-content-wrapper" class="hidden">
+            <!-- Article Title Bar -->
+            <header class="border-b border-wiki-borderStrong/60 dark:border-wiki-darkBorder pb-3 mb-5">
+              <h1 id="article-title" class="font-serif text-2xl sm:text-4xl font-bold text-wiki-ink dark:text-wiki-darkInk leading-tight">
+                Article Title
+              </h1>
+              <p id="article-subtitle" class="text-sm text-wiki-muted dark:text-wiki-darkMuted mt-1.5 italic"></p>
+            </header>
+
+            <!-- Content Flow: Floated Right Infobox on Desktop / Stacked Top on Mobile -->
+            <div class="clearfix">
+              <!-- INFOBOX -->
+              <aside
+                id="article-infobox"
+                class="w-full md:w-72 md:float-right md:ml-6 mb-6 rounded-xl border border-wiki-borderStrong/50 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface overflow-hidden shadow-sm"
+              >
+                <div class="px-4 py-2.5 bg-wiki-border/70 dark:bg-wiki-darkBorder/70 text-center font-serif font-bold text-sm text-wiki-ink dark:text-wiki-darkInk">
+                  <span id="infobox-title">Quick Facts</span>
+                </div>
+
+                <!-- Image Container with Clean Fallback -->
+                <div id="infobox-image-wrap" class="p-3 bg-white dark:bg-wiki-darkBg/40 border-b border-wiki-border dark:border-wiki-darkBorder flex flex-col items-center">
+                  <img
+                    id="infobox-image"
+                    src=""
+                    alt=""
+                    class="max-h-56 w-auto max-w-full rounded-lg object-contain"
+                  />
+                  <p id="infobox-caption" class="text-xs text-wiki-muted dark:text-wiki-darkMuted text-center mt-2 leading-snug"></p>
+                </div>
+
+                <!-- Infobox Key-Value Rows -->
+                <dl class="divide-y divide-wiki-border dark:divide-wiki-darkBorder text-xs sm:text-sm">
+                  <div class="px-3.5 py-2.5 flex justify-between gap-3">
+                    <dt class="font-semibold text-wiki-muted dark:text-wiki-darkMuted shrink-0">Category</dt>
+                    <dd id="infobox-category" class="text-right font-medium text-wiki-ink dark:text-wiki-darkInk"></dd>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex justify-between gap-3">
+                    <dt class="font-semibold text-wiki-muted dark:text-wiki-darkMuted shrink-0">Subgroup</dt>
+                    <dd id="infobox-subgroup" class="text-right text-wiki-ink dark:text-wiki-darkInk"></dd>
+                  </div>
+                  <div id="infobox-desc-row" class="px-3.5 py-2.5 flex flex-col gap-1">
+                    <dt class="font-semibold text-wiki-muted dark:text-wiki-darkMuted">Overview</dt>
+                    <dd id="infobox-desc" class="text-wiki-ink dark:text-wiki-darkInk leading-snug"></dd>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex justify-between gap-3">
+                    <dt class="font-semibold text-wiki-muted dark:text-wiki-darkMuted shrink-0">Source</dt>
+                    <dd class="text-right">
+                      <a
+                        id="infobox-source-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-wiki-link dark:text-wiki-darkLink hover:underline font-medium"
+                      >
+                        Wikipedia ↗
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
+
+              <!-- LEAD SUMMARY PARAGRAPHS -->
+              <div id="article-lead" class="article-body text-[15px] sm:text-base"></div>
+
+              <!-- AUTO-GENERATED KEY TIMELINE BOX -->
+              <section
+                id="key-timeline-section"
+                class="hidden my-6 p-4 sm:p-5 rounded-xl border border-wiki-borderStrong/50 dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface overflow-hidden"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 text-wiki-link dark:text-wiki-darkLink shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <h2 class="font-serif text-base font-bold text-wiki-ink dark:text-wiki-darkInk">
+                    Key Historical Timeline
+                  </h2>
+                </div>
+                <ul id="key-timeline-list" class="space-y-2.5 text-sm">
+                  <!-- Automatically populated with extracted years and milestones -->
+                </ul>
+              </section>
+
+              <!-- FULL ARTICLE BODY SECTIONS -->
+              <div id="article-sections" class="article-body text-[15px] sm:text-base clear-both"></div>
+            </div>
+
+            <!-- Article Footer Attribution -->
+            <div class="mt-10 pt-5 border-t border-wiki-border dark:border-wiki-darkBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-wiki-muted dark:text-wiki-darkMuted">
+              <p>
+                Content fetched live from Wikipedia under the
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="text-wiki-link dark:text-wiki-darkLink hover:underline">CC BY-SA 4.0</a> license.
+              </p>
+              <a href="#article-top" class="text-wiki-link dark:text-wiki-darkLink hover:underline font-medium">
+                ↑ Back to top
+              </a>
+            </div>
+          </div>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SIMPLE FOOTER                                                         -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-wiki-muted dark:text-wiki-darkMuted">
+      <div>
+        <strong class="font-serif text-wiki-ink dark:text-wiki-darkInk">HistoryWiki</strong> — Personal History Reading Encyclopedia
+      </div>
+      <div>
+        Powered by the live Wikipedia API
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. TOPIC CATALOG
+     * Structured by the 4 requested categories.
+     * Adding a new country, sport, celebrity, or technology only requires
+     * adding one object with { label, wikiTitle, group }.
+     */
+    const CATALOG = {
+      countries: {
+        title: 'Countries',
+        icon: '🌍',
+        description: 'Trace the rise of civilizations, dynasties, empires, and modern nations around the globe.',
+        featured: ['History_of_Japan', 'History_of_Egypt', 'History_of_China', 'History_of_the_United_States'],
+        items: [
+          // Asia
+          { label: 'China', wikiTitle: 'History_of_China', group: 'Asia' },
+          { label: 'Japan', wikiTitle: 'History_of_Japan', group: 'Asia' },
+          { label: 'India', wikiTitle: 'History_of_India', group: 'Asia' },
+          { label: 'Korea', wikiTitle: 'History_of_Korea', group: 'Asia' },
+          { label: 'Hong Kong', wikiTitle: 'History_of_Hong_Kong', group: 'Asia' },
+          { label: 'Vietnam', wikiTitle: 'History_of_Vietnam', group: 'Asia' },
+          { label: 'Thailand', wikiTitle: 'History_of_Thailand', group: 'Asia' },
+          // Europe
+          { label: 'United Kingdom', wikiTitle: 'History_of_the_United_Kingdom', group: 'Europe' },
+          { label: 'France', wikiTitle: 'History_of_France', group: 'Europe' },
+          { label: 'Germany', wikiTitle: 'History_of_Germany', group: 'Europe' },
+          { label: 'Italy', wikiTitle: 'History_of_Italy', group: 'Europe' },
+          { label: 'Greece', wikiTitle: 'History_of_Greece', group: 'Europe' },
+          { label: 'Spain', wikiTitle: 'History_of_Spain', group: 'Europe' },
+          // Americas
+          { label: 'United States', wikiTitle: 'History_of_the_United_States', group: 'Americas' },
+          { label: 'Canada', wikiTitle: 'History_of_Canada', group: 'Americas' },
+          { label: 'Mexico', wikiTitle: 'History_of_Mexico', group: 'Americas' },
+          { label: 'Brazil', wikiTitle: 'History_of_Brazil', group: 'Americas' },
+          // Africa & Oceania
+          { label: 'Egypt', wikiTitle: 'History_of_Egypt', group: 'Africa & Oceania' },
+          { label: 'South Africa', wikiTitle: 'History_of_South_Africa', group: 'Africa & Oceania' },
+          { label: 'Australia', wikiTitle: 'History_of_Australia', group: 'Africa & Oceania' },
+        ],
+      },
+      sports: {
+        title: 'Sports',
+        icon: '🏅',
+        description: 'Discover the origins, rule evolutions, and Olympic milestones of nine classic world sports.',
+        featured: ['History_of_badminton', 'History_of_association_football', 'History_of_basketball', 'History_of_tennis'],
+        items: [
+          { label: 'Soccer', wikiTitle: 'History_of_association_football', group: 'Team & Field Sports' },
+          { label: 'Football', wikiTitle: 'History_of_American_football', group: 'Team & Field Sports' },
+          { label: 'Basketball', wikiTitle: 'History_of_basketball', group: 'Team & Field Sports' },
+          { label: 'Baseball', wikiTitle: 'History_of_baseball', group: 'Team & Field Sports' },
+          { label: 'Hockey', wikiTitle: 'History_of_ice_hockey', group: 'Team & Field Sports' },
+          { label: 'Tennis', wikiTitle: 'History_of_tennis', group: 'Racket & Individual Sports' },
+          { label: 'Table Tennis', wikiTitle: 'History_of_table_tennis', group: 'Racket & Individual Sports' },
+          { label: 'Golf', wikiTitle: 'History_of_golf', group: 'Racket & Individual Sports' },
+          { label: 'Badminton', wikiTitle: 'History_of_badminton', group: 'Racket & Individual Sports' },
+        ],
+      },
+      celebrities: {
+        title: 'Celebrities',
+        icon: '⭐',
+        description: 'Read biographies and cultural legacies of legendary icons in music, film, sports, and science.',
+        featured: ['Bruce_Lee', 'Michael_Jackson', 'Albert_Einstein', 'Audrey_Hepburn'],
+        items: [
+          // Music
+          { label: 'Michael Jackson', wikiTitle: 'Michael_Jackson', group: 'Music' },
+          { label: 'The Beatles', wikiTitle: 'The_Beatles', group: 'Music' },
+          { label: 'Elvis Presley', wikiTitle: 'Elvis_Presley', group: 'Music' },
+          { label: 'Taylor Swift', wikiTitle: 'Taylor_Swift', group: 'Music' },
+          // Film & Entertainment
+          { label: 'Bruce Lee', wikiTitle: 'Bruce_Lee', group: 'Film & Entertainment' },
+          { label: 'Charlie Chaplin', wikiTitle: 'Charlie_Chaplin', group: 'Film & Entertainment' },
+          { label: 'Audrey Hepburn', wikiTitle: 'Audrey_Hepburn', group: 'Film & Entertainment' },
+          { label: 'Walt Disney', wikiTitle: 'Walt_Disney', group: 'Film & Entertainment' },
+          // Sports Legends
+          { label: 'Muhammad Ali', wikiTitle: 'Muhammad_Ali', group: 'Sports Legends' },
+          { label: 'Michael Jordan', wikiTitle: 'Michael_Jordan', group: 'Sports Legends' },
+          { label: 'Pelé', wikiTitle: 'Pelé', group: 'Sports Legends' },
+          // Science & Culture
+          { label: 'Albert Einstein', wikiTitle: 'Albert_Einstein', group: 'Science & Culture' },
+          { label: 'Leonardo da Vinci', wikiTitle: 'Leonardo_da_Vinci', group: 'Science & Culture' },
+          { label: 'Marie Curie', wikiTitle: 'Marie_Curie', group: 'Science & Culture' },
+        ],
+      },
+      technology: {
+        title: 'Technology',
+        icon: '💡',
+        description: 'Explore breakthroughs from the printing press and electricity to computing, aviation, and AI.',
+        featured: ['History_of_the_Internet', 'History_of_computing', 'History_of_aviation', 'History_of_artificial_intelligence'],
+        items: [
+          // Computing & Digital
+          { label: 'Computing', wikiTitle: 'History_of_computing', group: 'Computing & Digital' },
+          { label: 'The Internet', wikiTitle: 'History_of_the_Internet', group: 'Computing & Digital' },
+          { label: 'Artificial Intelligence', wikiTitle: 'History_of_artificial_intelligence', group: 'Computing & Digital' },
+          { label: 'Smartphones', wikiTitle: 'Smartphone', group: 'Computing & Digital' },
+          // Communications & Media
+          { label: 'Printing Press', wikiTitle: 'History_of_printing', group: 'Communications & Media' },
+          { label: 'Telephone', wikiTitle: 'History_of_the_telephone', group: 'Communications & Media' },
+          { label: 'Photography', wikiTitle: 'History_of_photography', group: 'Communications & Media' },
+          // Transport & Space
+          { label: 'Aviation', wikiTitle: 'History_of_aviation', group: 'Transport & Space' },
+          { label: 'Spaceflight', wikiTitle: 'History_of_spaceflight', group: 'Transport & Space' },
+          { label: 'Automobiles', wikiTitle: 'History_of_the_automobile', group: 'Transport & Space' },
+          // Energy & Industry
+          { label: 'Steam Engine', wikiTitle: 'History_of_the_steam_engine', group: 'Energy & Industry' },
+          { label: 'Electricity', wikiTitle: 'History_of_electricity', group: 'Energy & Industry' },
+        ],
+      },
+    };
+
+    /**
+     * 2. APPLICATION STATE & DOM REFERENCES
+     */
+    let currentSelection = null; // { categoryKey, item }
+    let tocObserver = null;      // IntersectionObserver for active TOC highlighting
+    let activeSearchScope = 'all'; // 'all' | 'countries' | 'sports' | 'celebrities' | 'technology'
+    let lastSearchQuery = '';
+    let autocompleteTimer = null;
+
+    const els = {
+      welcomeView: document.getElementById('welcome-view'),
+      dashboardCards: document.getElementById('dashboard-cards'),
+      searchResultsView: document.getElementById('search-results-view'),
+      searchStatusText: document.getElementById('search-status-text'),
+      searchLoader: document.getElementById('search-loader'),
+      searchEmpty: document.getElementById('search-empty'),
+      searchEmptyMsg: document.getElementById('search-empty-msg'),
+      searchResultsList: document.getElementById('search-results-list'),
+      resultsHomeBtn: document.getElementById('results-home-btn'),
+
+      headerSearchWrapper: document.getElementById('header-search-wrapper'),
+      headerSearchForm: document.getElementById('header-search-form'),
+      headerSearchInput: document.getElementById('header-search-input'),
+      headerSuggestions: document.getElementById('header-suggestions'),
+
+      heroSearchForm: document.getElementById('hero-search-form'),
+      heroSearchInput: document.getElementById('hero-search-input'),
+      heroSuggestions: document.getElementById('hero-suggestions'),
+
+      articleView: document.getElementById('article-view'),
+      articleLoader: document.getElementById('article-loader'),
+      articleError: document.getElementById('article-error'),
+      articleErrorMsg: document.getElementById('article-error-msg'),
+      articleRetryBtn: document.getElementById('article-retry-btn'),
+      articleContentWrapper: document.getElementById('article-content-wrapper'),
+
+      breadcrumbHome: document.getElementById('breadcrumb-home'),
+      breadcrumbCategory: document.getElementById('breadcrumb-category'),
+      breadcrumbTopic: document.getElementById('breadcrumb-topic'),
+      headerWikiLink: document.getElementById('header-wiki-link'),
+
+      desktopTocList: document.getElementById('desktop-toc-list'),
+      mobileTocToggle: document.getElementById('mobile-toc-toggle'),
+      mobileTocChevron: document.getElementById('mobile-toc-chevron'),
+      mobileTocList: document.getElementById('mobile-toc-list'),
+
+      articleTitle: document.getElementById('article-title'),
+      articleSubtitle: document.getElementById('article-subtitle'),
+      articleLead: document.getElementById('article-lead'),
+      articleSections: document.getElementById('article-sections'),
+
+      infoboxTitle: document.getElementById('infobox-title'),
+      infoboxImageWrap: document.getElementById('infobox-image-wrap'),
+      infoboxImage: document.getElementById('infobox-image'),
+      infoboxCaption: document.getElementById('infobox-caption'),
+      infoboxCategory: document.getElementById('infobox-category'),
+      infoboxSubgroup: document.getElementById('infobox-subgroup'),
+      infoboxDescRow: document.getElementById('infobox-desc-row'),
+      infoboxDesc: document.getElementById('infobox-desc'),
+      infoboxSourceLink: document.getElementById('infobox-source-link'),
+
+      keyTimelineSection: document.getElementById('key-timeline-section'),
+      keyTimelineList: document.getElementById('key-timeline-list'),
+
+      selects: {
+        countries: document.getElementById('select-countries'),
+        sports: document.getElementById('select-sports'),
+        celebrities: document.getElementById('select-celebrities'),
+        technology: document.getElementById('select-technology'),
+      },
+    };
+
+    /**
+     * 3. DARK MODE INITIALIZATION & TOGGLE
+     * Saves preference in localStorage; defaults to Classic Wikipedia Light Mode.
+     */
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon-sun').forEach((el) => el.classList.toggle('hidden', !isDark));
+      document.querySelectorAll('.theme-icon-moon').forEach((el) => el.classList.toggle('hidden', isDark));
+      try {
+        localStorage.setItem('historywiki_theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('historywiki_theme');
+      } catch (e) {
+        saved = null;
+      }
+      applyTheme(saved === 'dark');
+
+      const toggleHandler = () => {
+        const currentlyDark = document.documentElement.classList.contains('dark');
+        applyTheme(!currentlyDark);
+      };
+      document.getElementById('theme-toggle-btn').addEventListener('click', toggleHandler);
+    }
+
+    /**
+     * 4. POPULATE 4 NATIVE DROPDOWNS & WELCOME DASHBOARD CARDS
+     */
+    function populateDropdowns() {
+      Object.entries(CATALOG).forEach(([catKey, catData]) => {
+        const selectEl = els.selects[catKey];
+        if (!selectEl) return;
+
+        // Group items by subgroup using native <optgroup>
+        const grouped = {};
+        catData.items.forEach((item) => {
+          const grp = item.group || 'General';
+          if (!grouped[grp]) grouped[grp] = [];
+          grouped[grp].push(item);
+        });
+
+        const groupNames = Object.keys(grouped);
+        groupNames.forEach((grpName) => {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = grpName;
+          grouped[grpName].forEach((item) => {
+            const opt = document.createElement('option');
+            opt.value = item.wikiTitle;
+            opt.textContent = item.label;
+            optgroup.appendChild(opt);
+          });
+          selectEl.appendChild(optgroup);
+        });
+
+        // Change event loads the chosen article and resets the other 3 dropdowns
+        selectEl.addEventListener('change', (e) => {
+          const chosenWikiTitle = e.target.value;
+          if (!chosenWikiTitle) return;
+          const item = catData.items.find((i) => i.wikiTitle === chosenWikiTitle);
+          if (item) {
+            loadArticle(catKey, item);
+          }
+        });
+      });
+    }
+
+    function renderWelcomeDashboard() {
+      els.dashboardCards.innerHTML = '';
+
+      Object.entries(CATALOG).forEach(([catKey, catData]) => {
+        const card = document.createElement('div');
+        card.className =
+          'rounded-xl border border-wiki-border dark:border-wiki-darkBorder bg-wiki-bg dark:bg-wiki-darkSurface p-5 sm:p-6 flex flex-col justify-between hover:border-wiki-borderStrong dark:hover:border-gray-500 transition-colors shadow-sm';
+
+        const featuredItems = catData.featured
+          .map((wt) => catData.items.find((i) => i.wikiTitle === wt))
+          .filter(Boolean);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-wiki-ink dark:text-wiki-darkInk flex items-center gap-2">
+                <span>${catData.icon}</span>
+                <span>${catData.title} History</span>
+              </h2>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-wiki-subtle dark:bg-wiki-darkBg border border-wiki-border dark:border-wiki-darkBorder text-wiki-muted dark:text-wiki-darkMuted">
+                ${catData.items.length} topics
+              </span>
+            </div>
+            <p class="text-sm text-wiki-muted dark:text-wiki-darkMuted mb-4 leading-relaxed">
+              ${catData.description}
+            </p>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-wiki-muted dark:text-wiki-darkMuted mb-2">
+              Featured Picks
+            </div>
+            <div class="flex flex-wrap gap-2" data-featured-container="${catKey}"></div>
+          </div>
+        `;
+
+        const btnWrap = card.querySelector(`[data-featured-container="${catKey}"]`);
+        featuredItems.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkBg text-wiki-link dark:text-wiki-darkLink hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => loadArticle(catKey, item));
+          btnWrap.appendChild(btn);
+        });
+
+        els.dashboardCards.appendChild(card);
+      });
+    }
+
+    /**
+     * 5. NAVIGATION HELPERS (Home View vs Search Results vs Article View)
+     */
+    function hideAllSuggestions() {
+      els.heroSuggestions.classList.add('hidden');
+      els.headerSuggestions.classList.add('hidden');
+    }
+
+    function showHome() {
+      currentSelection = null;
+      hideAllSuggestions();
+      Object.values(els.selects).forEach((s) => (s.value = ''));
+      els.articleView.classList.add('hidden');
+      els.searchResultsView.classList.add('hidden');
+      els.welcomeView.classList.remove('hidden');
+      els.headerSearchWrapper.classList.add('hidden');
+      document.title = 'HistoryWiki — History Search Engine';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      els.heroSearchInput.focus();
+    }
+
+    function syncDropdownSelection(activeCatKey, wikiTitle) {
+      Object.entries(els.selects).forEach(([catKey, selectEl]) => {
+        selectEl.value = catKey === activeCatKey ? wikiTitle : '';
+      });
+    }
+
+    /**
+     * 5B. SEARCH ENGINE LOGIC (Scope Pills, Autocomplete, Live SERP)
+     */
+    function updateScopeUI(scope) {
+      activeSearchScope = scope;
+
+      // Update Hero Scope Pills
+      document.querySelectorAll('.scope-pill').forEach((btn) => {
+        const isActive = btn.dataset.scope === scope;
+        btn.className = isActive
+          ? 'scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border transition-colors bg-wiki-link text-white border-wiki-link dark:bg-blue-600 dark:border-blue-600'
+          : 'scope-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors';
+      });
+
+      // Update Results Scope Tabs
+      document.querySelectorAll('.result-scope-tab').forEach((btn) => {
+        const isActive = btn.dataset.scope === scope;
+        btn.className = isActive
+          ? 'result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border transition-colors bg-wiki-link text-white border-wiki-link dark:bg-blue-600 dark:border-blue-600'
+          : 'result-scope-tab px-3 py-1 text-xs sm:text-sm font-medium rounded-lg border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkSurface text-wiki-ink dark:text-wiki-darkInk hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors';
+      });
+    }
+
+    // Helper: Find matching items inside the curated 4-category catalog
+    function searchLocalCatalog(query, scope = 'all') {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      const matches = [];
+
+      Object.entries(CATALOG).forEach(([catKey, catData]) => {
+        if (scope !== 'all' && scope !== catKey) return;
+        catData.items.forEach((item) => {
+          const hay = `${item.label} ${item.group} ${catData.title}`.toLowerCase();
+          if (hay.includes(q)) {
+            matches.push({ categoryKey: catKey, catData, item });
+          }
+        });
+      });
+      return matches;
+    }
+
+    // Helper: Build Wikipedia query string biased by selected category scope
+    function buildScopedWikiQuery(query, scope) {
+      const q = query.trim();
+      if (scope === 'countries') return `History of ${q}`;
+      if (scope === 'sports') return `History of ${q} sport`;
+      if (scope === 'celebrities') return `${q} biography`;
+      if (scope === 'technology') return `History of ${q} technology`;
+      return q;
+    }
+
+    // Fetch live autocomplete suggestions (Local Catalog + Wikipedia OpenSearch API)
+    async function handleAutocomplete(query, containerEl) {
+      const trimmed = query.trim();
+      if (trimmed.length < 2) {
+        containerEl.classList.add('hidden');
+        containerEl.innerHTML = '';
+        return;
+      }
+
+      const localMatches = searchLocalCatalog(trimmed, activeSearchScope).slice(0, 4);
+      let wikiTitles = [];
+
+      try {
+        const scopedQ = activeSearchScope === 'all' ? trimmed : `${trimmed} ${activeSearchScope === 'countries' ? 'history' : ''}`.trim();
+        const url = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(scopedQ)}&limit=6&namespace=0&format=json&origin=*`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          wikiTitles = Array.isArray(data[1]) ? data[1] : [];
+        }
+      } catch (e) {
+        // Fallback silently to local matches if offline
+      }
+
+      // Deduplicate Wikipedia titles against local catalog matches
+      const localWikiSet = new Set(localMatches.map((m) => m.item.wikiTitle.replace(/_/g, ' ').toLowerCase()));
+      const filteredWiki = wikiTitles.filter((t) => !localWikiSet.has(t.toLowerCase())).slice(0, 5);
+
+      if (localMatches.length === 0 && filteredWiki.length === 0) {
+        containerEl.classList.add('hidden');
+        return;
+      }
+
+      containerEl.innerHTML = '';
+
+      // Render Curated Matches
+      localMatches.forEach(({ categoryKey, catData, item }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-wiki-subtle dark:hover:bg-wiki-darkBg/60 border-b border-wiki-border/60 dark:border-wiki-darkBorder/60 transition-colors';
+        btn.innerHTML = `
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base shrink-0">${catData.icon}</span>
+            <span class="text-sm font-medium text-wiki-ink dark:text-wiki-darkInk truncate"></span>
+          </span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-wiki-link dark:text-wiki-darkLink shrink-0">${catData.title}</span>
+        `;
+        btn.querySelector('span.truncate').textContent = item.label;
+        btn.addEventListener('click', () => {
+          hideAllSuggestions();
+          loadArticle(categoryKey, item);
+        });
+        containerEl.appendChild(btn);
+      });
+
+      // Render Live Wikipedia Matches
+      filteredWiki.forEach((title) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-wiki-subtle dark:hover:bg-wiki-darkBg/60 border-b border-wiki-border/60 dark:border-wiki-darkBorder/60 last:border-b-0 transition-colors';
+        btn.innerHTML = `
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 text-wiki-muted dark:text-wiki-darkMuted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span class="text-sm text-wiki-ink dark:text-wiki-darkInk truncate"></span>
+          </span>
+          <span class="text-[11px] text-wiki-muted dark:text-wiki-darkMuted shrink-0">Wikipedia</span>
+        `;
+        btn.querySelector('span.truncate').textContent = title;
+        btn.addEventListener('click', () => {
+          hideAllSuggestions();
+          openSearchArticle(title);
+        });
+        containerEl.appendChild(btn);
+      });
+
+      containerEl.classList.remove('hidden');
+    }
+
+    // Execute a full Search Engine query and render the SERP
+    async function executeSearch(query, scope = activeSearchScope) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      lastSearchQuery = trimmed;
+      updateScopeUI(scope);
+      hideAllSuggestions();
+
+      // Sync both inputs
+      els.heroSearchInput.value = trimmed;
+      els.headerSearchInput.value = trimmed;
+      Object.values(els.selects).forEach((s) => (s.value = ''));
+
+      // Switch to Search Results View
+      els.welcomeView.classList.add('hidden');
+      els.articleView.classList.add('hidden');
+      els.searchResultsView.classList.remove('hidden');
+      els.headerSearchWrapper.classList.remove('hidden');
+
+      els.searchEmpty.classList.add('hidden');
+      els.searchResultsList.innerHTML = '';
+      els.searchLoader.classList.remove('hidden');
+      els.searchStatusText.textContent = `Searching history for "${trimmed}"...`;
+      document.title = `${trimmed} — HistoryWiki Search`;
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      try {
+        const localMatches = searchLocalCatalog(trimmed, scope);
+        const wikiQuery = buildScopedWikiQuery(trimmed, scope);
+
+        // Fetch rich Wikipedia search results with thumbnails and intro snippets
+        const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+          wikiQuery
+        )}&gsrlimit=12&prop=pageimages|extracts|description&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=140&format=json&origin=*`;
+
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`Search service returned status ${res.status}`);
+        const data = await res.json();
+
+        const pagesObj = data?.query?.pages || {};
+        const wikiResults = Object.values(pagesObj).sort((a, b) => (a.index || 999) - (b.index || 999));
+
+        els.searchLoader.classList.add('hidden');
+        renderSearchResults(trimmed, scope, localMatches, wikiResults);
+      } catch (err) {
+        console.error('Search error:', err);
+        els.searchLoader.classList.add('hidden');
+        els.searchStatusText.textContent = `Search error for "${trimmed}"`;
+        els.searchEmptyMsg.textContent =
+          'Could not reach Wikipedia Search right now. Please check your internet connection and try again.';
+        els.searchEmpty.classList.remove('hidden');
+      }
+    }
+
+    function renderSearchResults(query, scope, localMatches, wikiResults) {
+      els.searchResultsList.innerHTML = '';
+
+      // Deduplicate Wikipedia results against local catalog matches
+      const seenTitles = new Set();
+      const combinedCount = localMatches.length + wikiResults.length;
+
+      if (combinedCount === 0) {
+        els.searchStatusText.textContent = `0 results for "${query}"`;
+        els.searchEmptyMsg.textContent = `No history articles matched "${query}". Try a broader term or switch the category filter to "All Results".`;
+        els.searchEmpty.classList.remove('hidden');
+        return;
+      }
+
+      // 1. Render Curated Catalog Matches First
+      localMatches.forEach(({ categoryKey, catData, item }) => {
+        seenTitles.add(item.wikiTitle.replace(/_/g, ' ').toLowerCase());
+        const card = document.createElement('div');
+        card.className =
+          'p-4 sm:p-5 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 hover:border-wiki-link dark:hover:border-wiki-darkLink transition-colors cursor-pointer';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2 text-xs text-wiki-muted dark:text-wiki-darkMuted mb-1">
+            <span class="font-semibold text-wiki-link dark:text-wiki-darkLink">${catData.icon} ${catData.title}</span>
+            <span>›</span>
+            <span>${item.group}</span>
+            <span class="ml-auto px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-100 dark:bg-blue-900/60 text-wiki-link dark:text-wiki-darkLink">Featured Topic</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-wiki-link dark:text-wiki-darkLink hover:underline mb-1"></h3>
+          <p class="text-sm text-wiki-muted dark:text-wiki-darkMuted leading-relaxed">
+            Open the complete ${item.label} historical overview with quick facts, timeline, and full encyclopedia sections.
+          </p>
+        `;
+        card.querySelector('h3').textContent = item.label;
+        card.addEventListener('click', () => loadArticle(categoryKey, item));
+        els.searchResultsList.appendChild(card);
+      });
+
+      // 2. Render Live Wikipedia Search Results
+      let renderedWikiCount = 0;
+      wikiResults.forEach((page) => {
+        if (!page.title || seenTitles.has(page.title.toLowerCase())) return;
+        seenTitles.add(page.title.toLowerCase());
+        renderedWikiCount++;
+
+        const card = document.createElement('div');
+        card.className =
+          'p-4 sm:p-5 rounded-xl border border-wiki-border dark:border-wiki-darkBorder bg-wiki-bg dark:bg-wiki-darkSurface hover:border-wiki-borderStrong dark:hover:border-gray-500 transition-colors cursor-pointer flex items-start justify-between gap-4';
+
+        const thumbUrl = page.thumbnail?.source || '';
+        const snippet = page.extract || page.description || 'Read the full historical article from Wikipedia.';
+
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs text-wiki-muted dark:text-wiki-darkMuted mb-1 flex items-center gap-1.5">
+              <span>HistoryWiki</span>
+              <span>›</span>
+              <span class="truncate">${page.description ? page.description : 'Wikipedia Encyclopedia'}</span>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-wiki-link dark:text-wiki-darkLink hover:underline mb-1.5"></h3>
+            <p class="text-sm text-wiki-muted dark:text-wiki-darkMuted leading-relaxed line-clamp-3"></p>
+          </div>
+          ${
+            thumbUrl
+              ? `<img src="${thumbUrl}" alt="" class="w-20 h-20 sm:w-24 sm:h-24 rounded-lg object-cover shrink-0 border border-wiki-border dark:border-wiki-darkBorder bg-wiki-subtle dark:bg-wiki-darkBg" loading="lazy" />`
+              : ''
+          }
+        `;
+
+        card.querySelector('h3').textContent = page.title;
+        card.querySelector('p').textContent = snippet;
+        const imgEl = card.querySelector('img');
+        if (imgEl) {
+          imgEl.onerror = () => imgEl.remove();
+        }
+        card.addEventListener('click', () => openSearchArticle(page.title));
+        els.searchResultsList.appendChild(card);
+      });
+
+      const totalShown = localMatches.length + renderedWikiCount;
+      const scopeLabel = scope === 'all' ? '' : ` in ${CATALOG[scope].title}`;
+      els.searchStatusText.textContent = `Showing ${totalShown} results for "${query}"${scopeLabel}`;
+    }
+
+    // Open any Wikipedia article discovered via the search engine
+    function openSearchArticle(wikiTitle) {
+      // Check if it matches one of our curated catalog items first
+      const normalized = wikiTitle.replace(/_/g, ' ').toLowerCase();
+      for (const [catKey, catData] of Object.entries(CATALOG)) {
+        const match = catData.items.find(
+          (i) => i.wikiTitle.replace(/_/g, ' ').toLowerCase() === normalized || i.label.toLowerCase() === normalized
+        );
+        if (match) {
+          loadArticle(catKey, match);
+          return;
+        }
+      }
+
+      // Otherwise load as a live Search Engine result article
+      loadArticle('search', {
+        label: wikiTitle,
+        wikiTitle: wikiTitle.replace(/ /g, '_'),
+        group: 'Search Result',
+      });
+    }
+
+    /**
+     * 6. AUTO-GENERATED KEY TIMELINE EXTRACTOR
+     * Scans the fetched Wikipedia article paragraphs for clear chronological
+     * dates (e.g., 1873, 1992, 500 BC) and builds a concise timeline box.
+     */
+    function extractKeyTimeline(rootElement) {
+      const paragraphs = Array.from(rootElement.querySelectorAll('p'));
+      const seenYears = new Set();
+      const events = [];
+
+      // Regex matches years like "1873", "1992", "476 AD", "3000 BC", "221 BCE"
+      const yearRegex = /\b(\d{3,4})\s?(BCE|BC|CE|AD)?\b/;
+
+      for (const p of paragraphs) {
+        const text = p.textContent.replace(/\s+/g, ' ').trim();
+        if (text.length < 40) continue;
+
+        // Split paragraph into individual sentences
+        const sentences = text.split(/(?<=[.!?])\s+/);
+        for (const sentence of sentences) {
+          if (sentence.length < 35 || sentence.length > 220) continue;
+          const match = sentence.match(yearRegex);
+          if (!match) continue;
+
+          const num = parseInt(match[1], 10);
+          const era = (match[2] || '').toUpperCase();
+
+          // Filter out non-year numbers (e.g. "2000 meters", or years > 2026)
+          if (!era && (num < 1000 || num > 2026)) continue;
+          if (era && num > 4000) continue;
+
+          const yearLabel = era ? `${num} ${era}` : `${num}`;
+          const sortValue = era === 'BC' || era === 'BCE' ? -num : num;
+
+          if (!seenYears.has(yearLabel)) {
+            seenYears.add(yearLabel);
+            events.push({
+              yearLabel,
+              sortValue,
+              text: sentence,
+            });
+          }
+          if (events.length >= 14) break;
+        }
+        if (events.length >= 14) break;
+      }
+
+      // Sort chronologically and keep up to 6 well-spaced milestones
+      events.sort((a, b) => a.sortValue - b.sortValue);
+      if (events.length <= 6) return events;
+
+      const sampled = [];
+      const step = (events.length - 1) / 5;
+      for (let i = 0; i < 6; i++) {
+        sampled.push(events[Math.round(i * step)]);
+      }
+      return sampled;
+    }
+
+    /**
+     * 7. LIVE WIKIPEDIA API FETCHER & ARTICLE RENDERER
+     */
+    async function loadArticle(categoryKey, item) {
+      currentSelection = { categoryKey, item };
+      const catData = CATALOG[categoryKey] || {
+        title: 'Search',
+        icon: '🔍',
+      };
+
+      // Update UI state immediately
+      syncDropdownSelection(categoryKey, item.wikiTitle);
+      hideAllSuggestions();
+      els.welcomeView.classList.add('hidden');
+      els.searchResultsView.classList.add('hidden');
+      els.articleView.classList.remove('hidden');
+      els.headerSearchWrapper.classList.remove('hidden');
+      els.articleError.classList.add('hidden');
+      els.articleContentWrapper.classList.add('hidden');
+      els.articleLoader.classList.remove('hidden');
+
+      // Update breadcrumbs
+      els.breadcrumbCategory.textContent = catData.title;
+      els.breadcrumbTopic.textContent = item.label;
+      document.title = `${item.label} — HistoryWiki`;
+
+      // Collapse mobile TOC when switching articles
+      els.mobileTocList.classList.add('hidden');
+      els.mobileTocToggle.setAttribute('aria-expanded', 'false');
+      els.mobileTocChevron.classList.remove('rotate-180');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      try {
+        const encodedTitle = encodeURIComponent(item.wikiTitle);
+
+        // Fetch Summary (for high-res image & short description) + Full HTML Extract in parallel
+        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
+        const extractUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts|info&inprop=url&titles=${encodedTitle}&format=json&origin=*&redirects=1`;
+
+        const [summaryRes, extractRes] = await Promise.all([
+          fetch(summaryUrl),
+          fetch(extractUrl),
+        ]);
+
+        if (!extractRes.ok) {
+          throw new Error(`Wikipedia returned status ${extractRes.status}`);
+        }
+
+        const extractData = await extractRes.json();
+        const summaryData = summaryRes.ok ? await summaryRes.json() : null;
+
+        const pages = extractData?.query?.pages || {};
+        const page = Object.values(pages)[0];
+
+        if (!page || page.missing || !page.extract) {
+          throw new Error('Article content could not be found on Wikipedia.');
+        }
+
+        renderArticleContent(catData, item, page, summaryData);
+      } catch (err) {
+        console.error('Failed to fetch Wikipedia article:', err);
+        els.articleLoader.classList.add('hidden');
+        els.articleErrorMsg.textContent =
+          err.message || 'Could not reach Wikipedia. Please check your connection and try again.';
+        els.articleError.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Parses Wikipedia HTML extract, splits lead from sections,
+     * builds the Infobox, Key Timeline, and interactive TOC.
+     */
+    function renderArticleContent(catData, item, page, summaryData) {
+      const displayTitle = page.title || item.label;
+      const canonicalUrl =
+        page.fullurl ||
+        summaryData?.content_urls?.desktop?.page ||
+        `https://en.wikipedia.org/wiki/${encodeURIComponent(item.wikiTitle)}`;
+
+      // Title, subtitle & external link
+      els.articleTitle.textContent = displayTitle;
+      els.articleSubtitle.textContent = summaryData?.description || `${catData.title} History Article`;
+      els.headerWikiLink.href = canonicalUrl;
+
+      // Populate Infobox
+      els.infoboxTitle.textContent = item.label;
+      els.infoboxCategory.textContent = `${catData.icon} ${catData.title}`;
+      els.infoboxSubgroup.textContent = item.group || 'General';
+      els.infoboxSourceLink.href = canonicalUrl;
+
+      if (summaryData?.description) {
+        els.infoboxDescRow.classList.remove('hidden');
+        els.infoboxDesc.textContent =
+          summaryData.description.charAt(0).toUpperCase() + summaryData.description.slice(1);
+      } else {
+        els.infoboxDescRow.classList.add('hidden');
+      }
+
+      // Infobox Image with clean fallback if missing or broken
+      const imgUrl = summaryData?.thumbnail?.source || summaryData?.originalimage?.source || '';
+      if (imgUrl) {
+        els.infoboxImageWrap.classList.remove('hidden');
+        els.infoboxImage.src = imgUrl;
+        els.infoboxImage.alt = displayTitle;
+        els.infoboxCaption.textContent = displayTitle;
+        els.infoboxImage.onerror = () => {
+          els.infoboxImageWrap.classList.add('hidden');
+        };
+      } else {
+        els.infoboxImageWrap.classList.add('hidden');
+      }
+
+      // Parse HTML extract safely in a detached container
+      const parserDoc = new DOMParser().parseFromString(page.extract, 'text/html');
+      const bodyNodes = Array.from(parserDoc.body.childNodes);
+
+      // Remove empty trailing reference/see-also sections if Wikipedia's extract leaves empty headings
+      const leadFrag = document.createDocumentFragment();
+      const bodyFrag = document.createDocumentFragment();
+      let seenFirstH2 = false;
+
+      bodyNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const tag = node.tagName.toUpperCase();
+          if (tag === 'H2') {
+            const headingText = node.textContent.trim().toLowerCase();
+            // Skip empty boilerplate sections that extracts API strips content from
+            if (
+              ['references', 'external links', 'further reading', 'see also', 'notes', 'bibliography', 'citations'].includes(
+                headingText
+              )
+            ) {
+              seenFirstH2 = true;
+              return;
+            }
+            seenFirstH2 = true;
+          }
+          if (!seenFirstH2) {
+            leadFrag.appendChild(node.cloneNode(true));
+          } else {
+            bodyFrag.appendChild(node.cloneNode(true));
+          }
+        }
+      });
+
+      els.articleLead.innerHTML = '';
+      els.articleLead.appendChild(leadFrag);
+
+      els.articleSections.innerHTML = '';
+      els.articleSections.appendChild(bodyFrag);
+
+      // Clean up any orphaned H2/H3 at the very end with no following content
+      const cleanTrailingEmptyHeadings = (container) => {
+        while (
+          container.lastElementChild &&
+          ['H2', 'H3', 'H4'].includes(container.lastElementChild.tagName)
+        ) {
+          container.lastElementChild.remove();
+        }
+      };
+      cleanTrailingEmptyHeadings(els.articleSections);
+
+      // Build Auto-Generated Key Timeline
+      const timelineEvents = extractKeyTimeline(parserDoc.body);
+      els.keyTimelineList.innerHTML = '';
+      if (timelineEvents.length > 0) {
+        els.keyTimelineSection.classList.remove('hidden');
+        timelineEvents.forEach((ev) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-3';
+          li.innerHTML = `
+            <span class="shrink-0 inline-block min-w-[4.25rem] text-center font-semibold text-xs px-2 py-0.5 mt-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-wiki-link dark:text-wiki-darkLink border border-blue-200/60 dark:border-blue-800/50">
+              ${ev.yearLabel}
+            </span>
+            <span class="text-wiki-ink dark:text-wiki-darkInk leading-relaxed"></span>
+          `;
+          li.querySelector('span:last-child').textContent = ev.text;
+          els.keyTimelineList.appendChild(li);
+        });
+      } else {
+        els.keyTimelineSection.classList.add('hidden');
+      }
+
+      // Generate Left Sidebar & Mobile Table of Contents
+      buildTableOfContents(timelineEvents.length > 0);
+
+      // Reveal rendered article
+      els.articleLoader.classList.add('hidden');
+      els.articleContentWrapper.classList.remove('hidden');
+    }
+
+    /**
+     * 8. TABLE OF CONTENTS GENERATOR + SCROLL-SPY
+     */
+    function buildTableOfContents(hasTimeline) {
+      els.desktopTocList.innerHTML = '';
+      els.mobileTocList.innerHTML = '';
+
+      const tocEntries = [{ id: 'article-top', text: '(Top)', level: 2 }];
+      if (hasTimeline) {
+        tocEntries.push({ id: 'key-timeline-section', text: 'Key Timeline', level: 2 });
+      }
+
+      const headings = els.articleSections.querySelectorAll('h2, h3');
+      let h2Count = 0;
+      let h3Count = 0;
+
+      headings.forEach((heading, idx) => {
+        const cleanText = heading.textContent.trim();
+        if (!cleanText) return;
+
+        const id = `sec-${idx}-${cleanText
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '')}`;
+        heading.id = id;
+
+        const level = heading.tagName === 'H2' ? 2 : 3;
+        if (level === 2) {
+          h2Count++;
+          h3Count = 0;
+          tocEntries.push({ id, text: `${h2Count}. ${cleanText}`, level: 2 });
+        } else {
+          h3Count++;
+          tocEntries.push({ id, text: `${h2Count}.${h3Count} ${cleanText}`, level: 3 });
+        }
+      });
+
+      const createTocLink = (entry, isMobile) => {
+        const a = document.createElement('a');
+        a.href = `#${entry.id}`;
+        a.dataset.tocTarget = entry.id;
+        a.textContent = entry.text;
+        a.className =
+          entry.level === 3
+            ? 'block pl-4 py-1 text-xs text-wiki-muted dark:text-wiki-darkMuted hover:text-wiki-link dark:hover:text-wiki-darkLink rounded transition-colors'
+            : 'block py-1 text-sm text-wiki-link dark:text-wiki-darkLink hover:underline rounded transition-colors';
+
+        if (isMobile) {
+          a.addEventListener('click', () => {
+            els.mobileTocList.classList.add('hidden');
+            els.mobileTocToggle.setAttribute('aria-expanded', 'false');
+            els.mobileTocChevron.classList.remove('rotate-180');
+          });
+        }
+        return a;
+      };
+
+      tocEntries.forEach((entry) => {
+        els.desktopTocList.appendChild(createTocLink(entry, false));
+        els.mobileTocList.appendChild(createTocLink(entry, true));
+      });
+
+      // Scroll-spy for Desktop TOC
+      if (tocObserver) tocObserver.disconnect();
+      const observedTargets = tocEntries
+        .map((e) => document.getElementById(e.id))
+        .filter(Boolean);
+
+      tocObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.id;
+              els.desktopTocList.querySelectorAll('a').forEach((link) => {
+                const isActive = link.dataset.tocTarget === activeId;
+                link.classList.toggle('font-bold', isActive);
+                link.classList.toggle('text-wiki-ink', isActive);
+                link.classList.toggle('dark:text-white', isActive);
+              });
+            }
+          });
+        },
+        { rootMargin: '-90px 0px -70% 0px', threshold: 0 }
+      );
+
+      observedTargets.forEach((target) => tocObserver.observe(target));
+    }
+
+    /**
+     * 9. EVENT LISTENERS & BOOTSTRAP
+     */
+    function initApp() {
+      initTheme();
+      populateDropdowns();
+      renderWelcomeDashboard();
+      updateScopeUI('all');
+
+      // Home navigation buttons
+      document.getElementById('brand-home-btn').addEventListener('click', showHome);
+      els.breadcrumbHome.addEventListener('click', showHome);
+      els.resultsHomeBtn.addEventListener('click', showHome);
+
+      // Search form submissions (Hero & Header)
+      els.heroSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeSearch(els.heroSearchInput.value, activeSearchScope);
+      });
+      els.headerSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeSearch(els.headerSearchInput.value, activeSearchScope);
+      });
+
+      // Debounced live autocomplete for both search inputs
+      const wireAutocomplete = (inputEl, boxEl) => {
+        inputEl.addEventListener('input', () => {
+          clearTimeout(autocompleteTimer);
+          autocompleteTimer = setTimeout(() => {
+            handleAutocomplete(inputEl.value, boxEl);
+          }, 220);
+        });
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            boxEl.classList.add('hidden');
+          }
+        });
+      };
+      wireAutocomplete(els.heroSearchInput, els.heroSuggestions);
+      wireAutocomplete(els.headerSearchInput, els.headerSuggestions);
+
+      // Close autocomplete dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!els.heroSearchForm.parentElement.contains(e.target)) {
+          els.heroSuggestions.classList.add('hidden');
+        }
+        if (!els.headerSearchWrapper.contains(e.target)) {
+          els.headerSuggestions.classList.add('hidden');
+        }
+      });
+
+      // Scope filter pills on Homepage
+      document.querySelectorAll('.scope-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateScopeUI(btn.dataset.scope);
+          if (els.heroSearchInput.value.trim()) {
+            handleAutocomplete(els.heroSearchInput.value, els.heroSuggestions);
+          }
+        });
+      });
+
+      // Scope filter tabs on Search Results page
+      document.querySelectorAll('.result-scope-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const newScope = btn.dataset.scope;
+          if (lastSearchQuery) {
+            executeSearch(lastSearchQuery, newScope);
+          } else {
+            updateScopeUI(newScope);
+          }
+        });
+      });
+
+      // Mobile TOC toggle
+      els.mobileTocToggle.addEventListener('click', () => {
+        const isHidden = els.mobileTocList.classList.toggle('hidden');
+        els.mobileTocToggle.setAttribute('aria-expanded', String(!isHidden));
+        els.mobileTocChevron.classList.toggle('rotate-180', !isHidden);
+      });
+
+      // Retry button for network errors
+      els.articleRetryBtn.addEventListener('click', () => {
+        if (currentSelection) {
+          loadArticle(currentSelection.categoryKey, currentSelection.item);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
